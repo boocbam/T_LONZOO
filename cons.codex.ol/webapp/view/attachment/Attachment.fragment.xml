@@ -1,0 +1,12 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:macros="sap.fe.macros">
+	<VBox id="VBox" core:require="{ handler: 'ztstvsciatt/ext/fragment/Attachment'}">
+		<!-- <Button id="Button" text="Attachment" press="handler.onPress" /> -->
+		<core:ComponentContainer id="attachmentComponentContainer"
+		name="sap.se.mi.plm.lib.attachmentservice.attachment"
+		core:require="{helper: 'ztstvsciatt/ext/fragment/Attachment'}"
+		settings="{path:'ui>/editMode', formatter:'helper.formatValue'}"
+		componentCreated="helper.onComponentCreated"
+		propagateModel="true">
+		</core:ComponentContainer>
+	</VBox>
+</core:FragmentDefinition>
