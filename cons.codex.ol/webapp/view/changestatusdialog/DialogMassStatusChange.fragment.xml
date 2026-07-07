@@ -1,0 +1,126 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="idMassChangeStatus"
+        showHeader="false"
+        contentHeight="27%"
+    >
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title
+                        text="{i18n>changeUserStatusTitle}"
+                        titleStyle="H5"
+                    />
+                </contentLeft>
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press="onCloseChangeStatusDialog"
+                        tooltip="Close"
+                    />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <HBox justifyContent="SpaceAround">
+            <RadioButtonGroup
+                id="rbgStatusType"
+                columns="2"
+                width="100%"
+                select="onSelectStatusType"
+            >
+                <RadioButton
+                    id="rbWithNumber"
+                    selected="true"
+                    text="{i18n>rdBtnWithNumber}"
+                    class="sapUiMediumMarginEnd"
+                />
+                <RadioButton
+                    id="rbWithOutNumber"
+                    text="{i18n>rdBtnWithOutNumber}"
+                    class="sapUiTinyMarginEnd"
+                />
+            </RadioButtonGroup>
+        </HBox>
+
+        <HBox justifyContent="Center">
+            <MessageStrip
+                text="{i18n>msgStripInfo}"
+                showIcon="true"
+            />
+        </HBox>
+
+        <Text
+            text="{i18n>infoStatusAvailable}"
+            class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+        />
+
+        <VBox
+            id="idSelectOutputStatus"
+            class="sapUiTinyMarginTop"
+        >
+            <RadioButtonGroup
+                id="rbgOutputStatus"
+                columns="2"
+                width="100%"
+            >
+                <RadioButton
+                    id="rbSetStatus"
+                    text="{i18n>setStatus}"
+                    class="sapUiMediumMarginEnd"
+                    selected="true"
+                />
+                <RadioButton
+                    id="rbResetStatus"
+                    text="{i18n>resetStatus}"
+                />
+            </RadioButtonGroup>
+        </VBox>
+
+        <VBox
+            id="idMultipleCB"
+            items="{StatusDataWithOutNum>/}"
+        >
+            <CheckBox text="{StatusDataWithOutNum>UserStatusName}"/>
+        </VBox>
+
+        <VBox id="idRadioBtn">
+            <RadioButtonGroup
+                id="rbgStatusData"
+                buttons="{
+                    path: 'StatusDataWithNum>/'
+                }"
+            >
+                <buttons>
+                    <RadioButton text="{StatusDataWithNum>UserStatusName}" />
+                </buttons>
+            </RadioButtonGroup>
+        </VBox>
+
+        <footer>
+            <Toolbar>
+                <core:Icon
+                    color="#c3c3c3ff"
+                    src="sap-icon://message-information"
+                    tooltip="{i18n>msgStripInfo}"
+                />
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>cancelBtn}"
+                    press="onCloseChangeStatusDialog"
+                />
+                <Button
+                    type="Emphasized"
+                    text="{i18n>submitBtn}"
+                    press="onSubmitCreateOP"
+                />
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

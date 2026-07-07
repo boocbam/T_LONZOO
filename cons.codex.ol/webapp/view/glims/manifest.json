@@ -1,0 +1,259 @@
+{
+    "_version": "1.73.1",
+    "sap.app": {
+        "id": "zp2m.glims.inspectionlot.certificate",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:lrop",
+            "version": "1.23.0",
+            "toolsId": "5a62514a-205e-493a-a0a1-c0a8560a6659"
+        },
+        "dataSources": {
+            "ZUI_P2M_INSPECTIONLOTCERT_VAN": {
+                "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_P2M_INSPECTIONLOTCERT_VAN',Version='0001')/$value/",
+                "type": "ODataAnnotation",
+                "settings": {
+                    "localUri": "localService/mainService/ZUI_P2M_INSPECTIONLOTCERT_VAN.xml"
+                }
+            },
+            "annotation": {
+                "type": "ODataAnnotation",
+                "uri": "annotations/annotation.xml",
+                "settings": {
+                    "localUri": "annotations/annotation.xml"
+                }
+            },
+            "mainService": {
+                "uri": "/sap/opu/odata/sap/ZUI_P2M_INSPECTIONLOTCERT/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [
+                        "ZUI_P2M_INSPECTIONLOTCERT_VAN",
+                        "annotation"
+                    ],
+                    "localUri": "localService/mainService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "dependencies": {
+            "minUI5Version": "1.136.0",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ushell": {},
+                "sap.f": {},
+                "sap.ui.comp": {},
+                "sap.ui.generic.app": {},
+                "sap.suite.ui.generic.template": {}
+            },
+            "components": {
+                "sap.se.mi.plm.lib.attachmentservice.attachment.components.stcomponent": {
+                    "lazy": false
+                }
+            }
+        },
+        "componentUsages": {
+            "attachmentReuseComponent": {
+                "name": "sap.se.mi.plm.lib.attachmentservice.attachment.components.stcomponent",
+                "settings": {
+                    "lazy": false
+                }
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "zp2m.glims.inspectionlot.certificate.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {
+                    "defaultBindingMode": "TwoWay",
+                    "defaultCountMode": "Inline",
+                    "refreshAfterChange": false,
+                    "metadataUrlParams": {
+                        "sap-value-list": "none"
+                    }
+                }
+            },
+            "@i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "uri": "i18n/i18n.properties"
+            }
+        },
+        "resources": {
+            "css": []
+        },
+        "routing": {
+            "config": {},
+            "routes": [],
+            "targets": {}
+        },
+        "extends": {
+            "extensions": {
+                "sap.ui.controllerExtensions": {
+                    "sap.suite.ui.generic.template.ObjectPage.view.Details": {
+                        "controllerName": "zp2m.glims.inspectionlot.certificate.ext.controller.ObjectPageExt",
+                        "sap.ui.generic.app": {
+                            "ZC_P2M_GLIMS_inspectionLotCert": {
+                                "EntitySet": "ZC_P2M_GLIMS_inspectionLotCert",
+                                "Header": {
+                                    "Actions": {
+                                        "printCoa": {
+                                            "id": "idPrintCoaButton",
+                                            "text": "Generate CoA",
+                                            "press": "printCoa",
+                                            "requiresSelection": false
+                                        },
+                                        "rePrintCoa": {
+                                            "id": "idRePrintCoaButton",
+                                            "text": "Reprint CoA",
+                                            "press": "rePrintCoa",
+                                            "requiresSelection": false
+                                        },
+                                        "rePrintCoadispo": {
+                                            "id": "idRePrintDispoButton",
+                                            "text": "Reprint Disposition Document",
+                                            "press": "rePrintCoadispo",
+                                            "requiresSelection": false
+                                        },
+                                        "mergeCoaCoc": {
+                                            "id": "idMergeCoaCocButton",
+                                            "text": "Reprint Disposition and CoA Document",
+                                            "press": "mergeCoaCoc",
+                                            "requiresSelection": false
+                                        },
+                                        "printDispo": {
+                                            "id": "idPrintDispoSummaryButton",
+                                            "text": "Generate Batch Disposition Summary Sheet",
+                                            "press": "printDispo",
+                                            "requiresSelection": false
+                                        },
+                                        "rePrintDispo": {
+                                            "id": "idRePrintDispoSummaryButton",
+                                            "text": "Reprint Batch Disposition Summary Sheet",
+                                            "press": "rePrintDispo",
+                                            "requiresSelection": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "sap.ui.generic.app": {
+        "_version": "1.3.0",
+        "settings": {
+            "forceGlobalRefresh": false,
+            "objectPageHeaderType": "Dynamic",
+            "considerAnalyticalParameters": true,
+            "showDraftToggle": false
+        },
+        "pages": {
+            "ListReport|ZC_P2M_GLIMS_inspectionLotCert": {
+                "entitySet": "ZC_P2M_GLIMS_inspectionLotCert",
+                "component": {
+                    "name": "sap.suite.ui.generic.template.ListReport",
+                    "list": true,
+                    "settings": {
+                        "condensedTableLayout": true,
+                        "smartVariantManagement": true,
+                        "enableTableFilterInPageVariant": true,
+                        "filterSettings": {
+                            "dateSettings": {
+                                "useDateRange": true
+                            }
+                        },
+                        "tableSettings": {
+                            "type": "ResponsiveTable"
+                        }
+                    }
+                },
+                "pages": {
+                    "ObjectPage|ZC_P2M_GLIMS_inspectionLotCert": {
+                        "entitySet": "ZC_P2M_GLIMS_inspectionLotCert",
+                        "defaultLayoutTypeIfExternalNavigation": "MidColumnFullScreen",
+                        "component": {
+                            "name": "sap.suite.ui.generic.template.ObjectPage"
+                        },
+                        "embeddedComponents": {
+                            "attachment": {
+                                "id": "attachment",
+                                "componentUsage": "attachmentReuseComponent",
+                                "title": "Attachments",
+                                "settings": {
+                                    "editable": false,
+                                    "mode": "D",
+                                    "objectType": "BUS2045",
+                                    "objectKey": "{InspectionLot}",
+                                    "isDraft": false,
+                                    "attributeHandling": {
+                                        "_VisibleAttributes": {
+                                            "UPLOADEDBY": true,
+                                            "UPLOADEDON": true,
+                                            "FILESIZE": true,
+                                            "ENABLELINK": true,
+                                            "ATTACHMENTSTATUS": true,
+                                            "ATTACHMENTTITLE": true,
+                                            "SOURCE": false,
+                                            "DIRDETAILS": false
+                                        },
+                                        "_VisibleActions": {
+                                            "DOCTYPE": true,
+                                            "RENAME": false,
+                                            "DELETE": false,
+                                            "ADD": false,
+                                            "ADDURL": false,
+                                            "DOWNLOAD": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "sap.fiori": {
+        "registrationIds": [],
+        "archeType": "transactional"
+    }
+}
